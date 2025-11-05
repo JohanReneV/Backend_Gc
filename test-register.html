@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Prueba de registro en MongoDB + Fuseki</h2>
+  <button id="test">Registrar usuario de prueba</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById("test").onclick = async () => {
+      const response = await fetch("http://localhost:4000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          correo: "momonga12@outlook.com",
+          contrasena: "123456",
+          role: "usuario",
+          datos: {
+            nombre: "Juan",
+            apellido: "Gómez",
+            telefono: "3001234567",
+            perfil: "Desarrollador Full Stack",
+            nivelProfesional: "Nivel_1",
+            habilidades: ["Habilidad_1", "Habilidad_2"]
+          }
+        })
+      });
+
+      const result = await response.json();
+      document.getElementById("output").textContent = JSON.stringify(result, null, 2);
+    };
+  </script>
+</body>
+</html>
